@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LearnHub | Admin Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <div class="logo-text">
+                <h2>LearnHub</h2>
+                <span>Learning Management</span>
+            </div>
+
+        </div>
+
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="navigation">
+
+            <a href="index.html" class="nav-link active">
+                <i class="fa-solid fa-chart-pie"></i>
+                Dashboard
+            </a>
+
+            <a href="students.html" class="nav-link">
+                <i class="fa-solid fa-user-graduate"></i>
+                Students
+            </a>
+
+            <a href="courses.html" class="nav-link">
+                <i class="fa-solid fa-book-open"></i>
+                Courses
+            </a>
+
+            <a href="enrollments.html" class="nav-link">
+                <i class="fa-solid fa-clipboard-list"></i>
+                Enrollments
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="profile">
+
+                <div class="avatar">A</div>
+
+                <div class="profile-info">
+                    <h4>Admin User</h4>
+                    <p>Administrator</p>
+                </div>
+
+                <i class="fa-solid fa-ellipsis-vertical profile-menu"></i>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="page-heading">
+                <h2>Dashboard</h2>
+                <p>Welcome back! Here's what's happening today.</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="notification">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </div>
+
+                <div class="top-profile">
+                    <div class="avatar">A</div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS CARDS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <span class="stat-label">Students</span>
+                </div>
+
+                <p>Total Students</p>
+
+                <h2 id="totalStudents">250</h2>
+
+                <small>
+                    <i class="fa-solid fa-user-check"></i>
+                    Registered learners
+                </small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+
+                    <span class="stat-label">Courses</span>
+                </div>
+
+                <p>Total Courses</p>
+
+                <h2 id="totalCourses">18</h2>
+
+                <small>
+                    <i class="fa-solid fa-book"></i>
+                    Available courses
+                </small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <span class="stat-label">Enrollments</span>
+                </div>
+
+                <p>Total Enrollments</p>
+
+                <h2 id="totalEnrollments">320</h2>
+
+                <small>
+                    <i class="fa-solid fa-check-circle"></i>
+                    Course enrollments
+                </small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <span class="stat-label">Active</span>
+                </div>
+
+                <p>Active Learners</p>
+
+                <h2 id="activeLearners">185</h2>
+
+                <small>
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                    Currently learning
+                </small>
+
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD CONTENT -->
+
+        <section class="content-grid">
+
+
+            <!-- RECENT STUDENTS -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>Recent Students</h3>
+                        <p>Recently registered learners</p>
+                    </div>
+
+                    <a href="students.html" class="view-link">
+                        View All
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>STUDENT</th>
+                                <th>EMAIL</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentStudents">
+
+                            <tr>
+                                <td>
+                                    <div class="student-info">
+                                        <div class="student-avatar purple">A</div>
+                                        Arun Kumar
+                                    </div>
+                                </td>
+
+                                <td>arun@gmail.com</td>
+
+                                <td>
+                                    <span class="status active-status">
+                                        Active
+                                    </span>
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td>
+                                    <div class="student-info">
+                                        <div class="student-avatar blue">P</div>
+                                        Priya S
+                                    </div>
+                                </td>
+
+                                <td>priya@gmail.com</td>
+
+                                <td>
+                                    <span class="status active-status">
+                                        Active
+                                    </span>
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td>
+                                    <div class="student-info">
+                                        <div class="student-avatar orange">R</div>
+                                        Rahul M
+                                    </div>
+                                </td>
+
+                                <td>rahul@gmail.com</td>
+
+                                <td>
+                                    <span class="status pending-status">
+                                        Pending
+                                    </span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ACTIONS -->
+
+            <div class="panel quick-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>Quick Actions</h3>
+                        <p>Manage your learning platform</p>
+                    </div>
+
+                    <i class="fa-solid fa-bolt quick-heading-icon"></i>
+
+                </div>
+
+
+                <a href="students.html" class="action-card">
+
+                    <div class="action-icon purple">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+
+                    <div>
+                        <h4>Add Student</h4>
+                        <p>Register a new student</p>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right action-arrow"></i>
+
+                </a>
+
+
+                <a href="courses.html" class="action-card">
+
+                    <div class="action-icon blue">
+                        <i class="fa-solid fa-book-medical"></i>
+                    </div>
+
+                    <div>
+                        <h4>Add Course</h4>
+                        <p>Create a new course</p>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right action-arrow"></i>
+
+                </a>
+
+
+                <a href="enrollments.html" class="action-card">
+
+                    <div class="action-icon green">
+                        <i class="fa-solid fa-file-circle-plus"></i>
+                    </div>
+
+                    <div>
+                        <h4>New Enrollment</h4>
+                        <p>Enroll a student in a course</p>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right action-arrow"></i>
+
+                </a>
+                <a href="progress.html" class="nav-link">
+    <i class="fa-solid fa-chart-line"></i>
+    Progress
+</a>
+                
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <div class="footer-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                LearnHub
+            </div>
+
+            <p>© 2026 LearnHub. All rights reserved.</p>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<!-- BACKEND CONNECTION PLACE:
+
+Later dashboard.js file-la:
+
+1. GET /students/
+2. GET /courses/
+3. GET /enrollments/
+
+API connect panni actual dashboard values display pannuvom.
+
+-->
+
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

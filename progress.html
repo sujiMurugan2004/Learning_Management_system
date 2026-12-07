@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LearnHub | Progress</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/progress.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div class="logo-text">
+                <h2>LearnHub</h2>
+                <span>Learning Management</span>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="navigation">
+            <a href="index.html" class="nav-link">
+                <i class="fa-solid fa-chart-pie"></i> Dashboard
+            </a>
+
+            <a href="students.html" class="nav-link">
+                <i class="fa-solid fa-user-graduate"></i> Students
+            </a>
+
+            <a href="courses.html" class="nav-link">
+                <i class="fa-solid fa-book-open"></i> Courses
+            </a>
+
+            <a href="enrollments.html" class="nav-link">
+                <i class="fa-solid fa-clipboard-list"></i> Enrollments
+            </a>
+
+            <a href="progress.html" class="nav-link active">
+                <i class="fa-solid fa-chart-line"></i> Progress
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">A</div>
+                <div class="profile-info">
+                    <h4>Admin User</h4>
+                    <p>Administrator</p>
+                </div>
+                <i class="fa-solid fa-ellipsis-vertical profile-menu"></i>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="page-heading">
+                <h2>Learning Progress</h2>
+                <p>Track student learning and course completion.</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="notification">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </div>
+
+                <div class="top-profile">
+                    <div class="avatar">A</div>
+                </div>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <span class="stat-label">Progress</span>
+                </div>
+                <p>Total Records</p>
+                <h2 id="totalProgress">0</h2>
+                <small>Student progress records</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <span class="stat-label">Completed</span>
+                </div>
+                <p>Completed Courses</p>
+                <h2 id="completedCourses">0</h2>
+                <small>Successfully completed</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-spinner"></i>
+                    </div>
+                    <span class="stat-label">Ongoing</span>
+                </div>
+                <p>In Progress</p>
+                <h2 id="inProgress">0</h2>
+                <small>Currently learning</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <span class="stat-label">Pending</span>
+                </div>
+                <p>Pending Courses</p>
+                <h2 id="pendingProgress">0</h2>
+                <small>Not yet started</small>
+            </div>
+
+        </section>
+
+        <section class="content-grid">
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Student Progress</h3>
+                        <p>Monitor individual course performance</p>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>STUDENT</th>
+                                <th>COURSE</th>
+                                <th>PROGRESS</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="progressTable">
+                            <tr>
+                                <td colspan="4" class="empty-message">
+                                    Loading progress...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                LearnHub
+            </div>
+            <p>© 2026 LearnHub. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="js/progress.js"></script>
+
+</body>
+</html>

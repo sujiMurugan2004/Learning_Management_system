@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub | Categories</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/categories.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>LearnHub</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="index.html">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+            <a href="students.html">
+                <i class="fa-solid fa-user-graduate"></i> Students
+            </a>
+            <a href="courses.html">
+                <i class="fa-solid fa-book-open"></i> Courses
+            </a>
+            <a href="categories.html" class="active">
+                <i class="fa-solid fa-layer-group"></i> Categories
+            </a>
+            <a href="enrollments.html">
+                <i class="fa-solid fa-clipboard-list"></i> Enrollments
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <i class="fa-solid fa-circle-question"></i>
+            <span>Help & Support</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Categories</h2>
+                <p>Organize and manage course categories</p>
+            </div>
+
+            <div class="topbar-right">
+                <i class="fa-regular fa-bell"></i>
+                <div class="admin-profile">
+                    <div class="admin-avatar">A</div>
+                    <span>Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="category-stats">
+
+            <div class="category-stat-card">
+                <div class="category-icon blue">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <div>
+                    <p>Total Categories</p>
+                    <h3 id="totalCategories">0</h3>
+                </div>
+            </div>
+
+            <div class="category-stat-card">
+                <div class="category-icon green">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                    <p>Active Categories</p>
+                    <h3 id="activeCategories">0</h3>
+                </div>
+            </div>
+
+            <div class="category-stat-card">
+                <div class="category-icon orange">
+                    <i class="fa-solid fa-circle-pause"></i>
+                </div>
+                <div>
+                    <p>Inactive Categories</p>
+                    <h3 id="inactiveCategories">0</h3>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="categories-section">
+
+            <div class="categories-header">
+                <div>
+                    <h3>All Categories</h3>
+                    <p>View and manage your course categories</p>
+                </div>
+
+                <button class="add-category-btn" onclick="openCategoryModal()">
+                    <i class="fa-solid fa-plus"></i> Add Category
+                </button>
+            </div>
+
+            <div class="category-filters">
+                <input
+                    type="text"
+                    id="searchCategory"
+                    placeholder="Search category..."
+                    oninput="filterCategories()"
+                >
+
+                <select id="categoryStatusFilter" onchange="filterCategories()">
+                    <option value="All">All Status</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+
+            <div class="category-table-wrapper">
+                <table class="categories-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Category Name</th>
+                            <th>Description</th>
+                            <th>Created Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="categoriesTableBody"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer class="categories-footer">
+            © 2026 LearnHub. All rights reserved.
+        </footer>
+
+    </main>
+</div>
+
+<!-- Category Modal -->
+<div class="category-modal" id="categoryModal">
+
+    <div class="category-modal-content">
+
+        <div class="category-modal-header">
+            <div>
+                <h3 id="categoryModalTitle">Add New Category</h3>
+                <p>Enter category information below</p>
+            </div>
+
+            <button class="close-category-modal" onclick="closeCategoryModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="categoryForm">
+
+            <input type="hidden" id="categoryId">
+
+            <label>Category Name</label>
+            <input
+                type="text"
+                id="categoryName"
+                placeholder="Example: Programming"
+                required
+            >
+
+            <label>Description</label>
+            <textarea
+                id="categoryDescription"
+                placeholder="Enter category description"
+                rows="4"
+                required
+            ></textarea>
+
+            <label>Status</label>
+            <select id="categoryStatus" required>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+
+            <div class="category-modal-actions">
+                <button type="button" class="category-cancel-btn" onclick="closeCategoryModal()">
+                    Cancel
+                </button>
+
+                <button type="submit" class="category-save-btn">
+                    Save Category
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script src="js/categories.js"></script>
+</body>
+</html>

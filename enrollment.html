@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LearnHub | Enrollments</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/enrollment.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="main-content">
+
+    <!-- Header -->
+    <header class="header">
+        <div>
+            <h2>Enrollments</h2>
+            <p>Manage student course enrollments</p>
+        </div>
+
+        <div class="header-right">
+            <i class="fa-solid fa-bell"></i>
+            <i class="fa-solid fa-user-circle"></i>
+        </div>
+    </header>
+
+
+    <!-- Statistics -->
+    <section class="stats-container">
+
+        <div class="stat-card">
+            <div class="stat-icon blue">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <div>
+                <h3 id="totalEnrollments">0</h3>
+                <p>Total Enrollments</p>
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-icon green">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div>
+                <h3 id="activeEnrollments">0</h3>
+                <p>Active Enrollments</p>
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-icon orange">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+
+            <div>
+                <h3 id="pendingEnrollments">0</h3>
+                <p>Pending Enrollments</p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- Enrollment Details -->
+    <section class="content-card">
+
+        <div class="section-header">
+
+            <div>
+                <h3>Enrollment Details</h3>
+                <p>View and manage student enrollments</p>
+            </div>
+
+            <button class="add-btn" onclick="showEnrollmentForm()">
+                <i class="fa-solid fa-plus"></i>
+                Add Enrollment
+            </button>
+
+        </div>
+
+
+        <!-- Add Enrollment Form -->
+        <div id="enrollmentForm"
+             class="enrollment-form"
+             style="display:none;">
+
+            <h3>Add New Enrollment</h3>
+
+            <form id="addEnrollmentForm">
+
+                <div class="form-group">
+                    <label for="studentId">Student ID</label>
+
+                    <input
+                        type="number"
+                        id="studentId"
+                        placeholder="Enter Student ID"
+                        min="1"
+                        required>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="courseId">Course ID</label>
+
+                    <input
+                        type="number"
+                        id="courseId"
+                        placeholder="Enter Course ID"
+                        min="1"
+                        required>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="enrollmentStatus">
+                        Enrollment Status
+                    </label>
+
+                    <select id="enrollmentStatus" required>
+
+                        <option value="">Select Status</option>
+
+                        <option value="Active">Active</option>
+
+                        <option value="Pending">Pending</option>
+
+                        <option value="Completed">Completed</option>
+
+                    </select>
+                </div>
+
+
+                <button type="submit" class="save-btn">
+                    <i class="fa-solid fa-save"></i>
+                    Save Enrollment
+                </button>
+
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    onclick="showEnrollmentForm()">
+
+                    Cancel
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Search -->
+        <div class="table-controls">
+
+            <input
+                type="text"
+                id="searchEnrollment"
+                placeholder="Search by Student ID or Course ID...">
+
+        </div>
+
+
+        <!-- Enrollment Table -->
+        <div class="table-responsive">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Enrollment ID</th>
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                        <th>Course ID</th>
+                        <th>Course Name</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+
+                <tbody id="enrollmentTableBody">
+
+                    <tr>
+                        <td colspan="6">
+                            Loading enrollments...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script src="js/enrollment.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LearnHub | Students</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/students.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <div class="logo-text">
+                <h2>LearnHub</h2>
+                <span>Learning Management</span>
+            </div>
+
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="navigation">
+
+            <a href="index.html" class="nav-link">
+                <i class="fa-solid fa-chart-pie"></i>
+                Dashboard
+            </a>
+
+            <a href="students.html" class="nav-link active">
+                <i class="fa-solid fa-user-graduate"></i>
+                Students
+            </a>
+
+            <a href="courses.html" class="nav-link">
+                <i class="fa-solid fa-book-open"></i>
+                Courses
+            </a>
+
+            <a href="enrollments.html" class="nav-link">
+                <i class="fa-solid fa-clipboard-list"></i>
+                Enrollments
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="profile">
+
+                <div class="avatar">A</div>
+
+                <div class="profile-info">
+                    <h4>Admin User</h4>
+                    <p>Administrator</p>
+                </div>
+
+                <i class="fa-solid fa-ellipsis-vertical profile-menu"></i>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="page-heading">
+                <h2>Students</h2>
+                <p>Manage and monitor all registered students.</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="notification">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </div>
+
+                <div class="avatar">A</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- STUDENT STATISTICS -->
+
+        <section class="student-stats">
+
+            <div class="student-stat-card">
+
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div>
+                    <p>Total Students</p>
+                    <h2 id="studentCount">0</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STUDENT MANAGEMENT -->
+
+        <section class="student-panel">
+
+            <div class="student-panel-header">
+
+                <div>
+                    <h3>All Students</h3>
+                    <p>View and manage student information</p>
+                </div>
+
+                <button class="add-student-btn" id="addStudentBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Student
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH -->
+
+            <div class="student-toolbar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="searchStudent"
+                        placeholder="Search by name or email..."
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- STUDENT TABLE -->
+
+            <div class="table-wrapper">
+
+                <table class="student-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>STUDENT</th>
+                            <th>EMAIL</th>
+                            <th>AGE</th>
+                            <th>ACTIONS</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="studentTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- EMPTY MESSAGE -->
+
+            <div id="emptyMessage" class="empty-message">
+
+                <i class="fa-solid fa-users"></i>
+
+                <h3>No Students Found</h3>
+
+                <p>Add your first student to get started.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADD / EDIT STUDENT MODAL -->
+
+        <div class="modal-overlay" id="studentModal">
+
+            <div class="student-modal">
+
+                <div class="modal-header">
+
+                    <div>
+                        <h3 id="modalTitle">Add New Student</h3>
+                        <p>Enter student information below.</p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="close-btn"
+                        id="closeModal">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </button>
+
+                </div>
+
+
+                <!-- STUDENT FORM -->
+
+                <form id="studentForm">
+
+                    <input type="hidden" id="editStudentId">
+
+
+                    <!-- NAME -->
+
+                    <div class="form-group">
+
+                        <label for="studentName">
+                            Student Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="studentName"
+                            placeholder="Enter full name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label for="studentEmail">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="studentEmail"
+                            placeholder="example@gmail.com"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- AGE -->
+
+                    <div class="form-group">
+
+                        <label for="studentAge">
+                            Age
+                        </label>
+
+                        <input
+                            type="number"
+                            id="studentAge"
+                            placeholder="Enter age"
+                            min="1"
+                            max="120"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- BUTTONS -->
+
+                    <div class="modal-actions">
+
+                        <button
+                            type="button"
+                            class="cancel-btn"
+                            id="cancelBtn">
+
+                            Cancel
+
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="save-btn">
+
+                            <i class="fa-solid fa-floppy-disk"></i>
+
+                            Save Student
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <div class="footer-logo">
+
+                <i class="fa-solid fa-graduation-cap"></i>
+
+                LearnHub
+
+            </div>
+
+            <p>© 2026 LearnHub. All rights reserved.</p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="js/students.js"></script>
+
+</body>
+
+</html>
